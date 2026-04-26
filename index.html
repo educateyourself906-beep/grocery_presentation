@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Go Grocery Shopping - April 27</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; overflow: hidden; }
+        
+        .slide { display: none; height: 100vh; padding: 60px; flex-direction: column; justify-content: center; position: relative; }
+        .slide.active { display: flex; }
+        
+        .slide-title { font-family: 'Poppins'; font-size: 64px; font-weight: 900; color: #059669; line-height: 1.1; margin-bottom: 20px; }
+        .card { background: white; border-radius: 24px; padding: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s ease; }
+        .accent-bar { width: 100px; height: 10px; background: #059669; border-radius: 5px; margin-bottom: 30px; }
+        
+        .nav-btn { background: #059669; color: white; padding: 15px 40px; border-radius: 50px; font-weight: bold; transition: all 0.2s; z-index: 50; }
+        .nav-btn:hover { background: #047857; transform: translateY(-2px); }
+        
+        .vocab-img { height: 140px; width: auto; object-fit: contain; margin-bottom: 15px; }
+        .img-placeholder { font-size: 80px; color: #059669; margin-bottom: 15px; }
+
+        /* Flashcard Styles */
+        .flashcard-container { perspective: 1000px; width: 600px; height: 350px; margin: 0 auto; cursor: pointer; }
+        .flashcard-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.6s; transform-style: preserve-3d;
+        }
+        .flashcard-container.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 30px; border: 4px solid #10b981; padding: 20px; background: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .flashcard-back { background: #ecfdf5; transform: rotateY(180deg); }
+        .flashcard-front h2 { font-size: 4rem; font-weight: 900; color: #065f46; }
+        .flashcard-back p { font-size: 2.2rem; line-height: 1.3; color: #065f46; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Welcome -->
+    <div class="slide active" id="s1">
+        <div class="text-center">
+            <div id="hero-container">
+                <!-- Relative path for GitHub hosting -->
+                <img src="grocery_store.png" 
+                     onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block';"
+                     alt="Grocery Store" class="mx-auto mb-8 max-h-[300px] w-auto drop-shadow-xl">
+                <div id="hero-fallback" style="display:none;" class="mb-8">
+                    <i class="fas fa-store text-9xl text-emerald-600"></i>
+                </div>
+            </div>
+            <h1 class="slide-title uppercase">Let's Go <br><span class="text-emerald-700">Grocery Shopping</span></h1>
+            <p class="text-3xl text-slate-400 mt-6 font-light italic">Monday, April 27 | Class 222A</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Video Discussion -->
+    <div class="slide" id="s2">
+        <div class="accent-bar"></div>
+        <h2 class="slide-title text-5xl">Video Context</h2>
+        <div class="grid grid-cols-2 gap-10 mt-6">
+            <div class="card p-12 items-start justify-start text-left">
+                <h3 class="text-3xl font-bold mb-6 text-emerald-700">Watch for these items:</h3>
+                <ul class="text-3xl space-y-6">
+                    <li><i class="fas fa-check text-emerald-500 mr-3"></i> Shopping Cart vs. Basket</li>
+                    <li><i class="fas fa-check text-emerald-500 mr-3"></i> Produce Section</li>
+                    <li><i class="fas fa-check text-emerald-500 mr-3"></i> Aisle 3 (Dairy)</li>
+                    <li><i class="fas fa-check text-emerald-500 mr-3"></i> Courtesy in the line</li>
+                </ul>
+            </div>
+            <div class="bg-black rounded-3xl flex items-center justify-center overflow-hidden border-4 border-slate-200 shadow-2xl">
+                <iframe 
+                    style="width: 100%; height: 100%;"
+                    src="https://www.youtube-nocookie.com/embed/9dVoa-oXZec" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="no-referrer-when-downgrade" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Supermarket Vocabulary -->
+    <div class="slide" id="s3">
+        <h2 class="slide-title text-5xl mb-10">Essential Vocabulary</h2>
+        <div class="grid grid-cols-3 gap-6">
+            <div class="card">
+                <img src="dairy.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="vocab-img" alt="Dairy">
+                <i class="fas fa-cheese img-placeholder" style="display:none;"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">DAIRY</p>
+            </div>
+            <div class="card">
+                <img src="produce.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="vocab-img" alt="Produce">
+                <i class="fas fa-carrot img-placeholder" style="display:none;"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">PRODUCE</p>
+            </div>
+            <div class="card">
+                <img src="cart.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="vocab-img" alt="Shopping Cart">
+                <i class="fas fa-shopping-cart img-placeholder" style="display:none;"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">CART</p>
+            </div>
+            <div class="card">
+                <img src="cashier.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="vocab-img" alt="Cashier">
+                <i class="fas fa-user-tie img-placeholder" style="display:none;"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">CASHIER</p>
+            </div>
+            <div class="card">
+                <img src="self_checkout.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="vocab-img" alt="Self-Checkout">
+                <i class="fas fa-barcode img-placeholder" style="display:none;"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">SELF-CHECKOUT</p>
+            </div>
+            <div class="card bg-emerald-50 border-emerald-200">
+                <i class="fas fa-arrows-alt-h text-emerald-500 text-7xl mb-4"></i>
+                <p class="font-black text-2xl tracking-widest text-emerald-800">AISLE</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Grammar -->
+    <div class="slide" id="s4">
+        <h2 class="slide-title">Grammar: The "Can" Request</h2>
+        <div class="grid grid-cols-2 gap-10 mt-10">
+            <div class="card border-l-8 border-emerald-500 p-12 items-start text-left">
+                <h3 class="text-emerald-600 font-black text-3xl mb-6 uppercase">Requests</h3>
+                <p class="text-3xl mb-4 italic">"<strong>Can</strong> you help me?"</p>
+                <p class="text-3xl">"<strong>Can</strong> you tell me where the eggs are?"</p>
+            </div>
+            <div class="card border-l-8 border-blue-500 p-12 items-start text-left">
+                <h3 class="text-blue-600 font-black text-3xl mb-6 uppercase">Permission</h3>
+                <p class="text-3xl mb-4 italic">"<strong>Can</strong> I pay by credit card?"</p>
+                <p class="text-3xl">"Sure, you <strong>can</strong> tap your card here."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Listening Challenge -->
+    <div class="slide" id="s5">
+        <div class="accent-bar"></div>
+        <h2 class="slide-title">Listening: Sarah & Marcus</h2>
+        <div class="card mt-6 bg-slate-900 text-white p-12 items-start text-left">
+            <p class="text-3xl mb-10 italic text-emerald-400">Listen to the conversation and find the answers:</p>
+            <div class="space-y-8 text-3xl mb-12">
+                <p>1. Are the eggs in <span class="text-emerald-400 font-bold underline">Aisle 4</span>?</p>
+                <p>2. Is the flour in <span class="text-emerald-400 font-bold underline">Aisle 7</span>?</p>
+                <p>3. <span class="text-emerald-400 font-bold">Can</span> Sarah use a credit card?</p>
+            </div>
+            
+            <div class="w-full bg-slate-800 p-8 rounded-3xl flex flex-col gap-4 border border-slate-700">
+                <div class="flex items-center gap-8">
+                    <i class="fas fa-volume-up text-emerald-500 text-6xl"></i>
+                    <audio controls class="w-full">
+                        <!-- Direct relative link to file on GitHub -->
+                        <source src="grocery_dialogue.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Flashcards -->
+    <div class="slide" id="s6">
+        <div class="text-center mb-10">
+            <h2 class="slide-title">Class Review</h2>
+            <p class="text-3xl text-slate-500">Flip the cards to practice!</p>
+        </div>
+        <div class="flashcard-container" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-inner">
+                <div class="flashcard-front"><h2 id="card-front-text">AISLE</h2></div>
+                <div class="flashcard-back"><p id="card-back-text">A row of shelves in a store.</p></div>
+            </div>
+        </div>
+        <div class="flex justify-center gap-10 mt-16">
+            <button onclick="prevCard(event)" class="px-10 py-4 bg-emerald-100 text-emerald-700 rounded-2xl font-black">PREV</button>
+            <button onclick="nextCard(event)" class="px-10 py-4 bg-emerald-600 text-white rounded-2xl font-black shadow-lg">NEXT</button>
+        </div>
+    </div>
+
+    <!-- Slide 7: Mobile Assessment -->
+    <div class="slide text-center" id="s7">
+        <h2 class="slide-title uppercase">Final Checkout</h2>
+        <p class="text-3xl text-slate-500 mb-10 italic">Scan with your phone to take the test!</p>
+        <div class="bg-white p-6 inline-block rounded-3xl mb-12 shadow-2xl border-8 border-emerald-600">
+            <!-- Relative path for QR code -->
+            <img src="assessment_qr.png" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                 alt="Assessment QR Code" class="max-h-[350px] w-auto">
+            <i class="fas fa-qrcode text-[300px] text-slate-900" style="display:none;"></i>
+        </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="fixed bottom-10 right-10 flex gap-4">
+        <button onclick="prev()" class="nav-btn bg-slate-700">PREV</button>
+        <button onclick="next()" class="nav-btn">NEXT</button>
+    </div>
+
+    <script>
+        let cur = 1; const total = 7;
+        function show(n) { document.querySelectorAll('.slide').forEach(s => s.classList.remove('active')); document.getElementById('s'+n).classList.add('active'); }
+        function next() { if(cur<total) { cur++; show(cur); } }
+        function prev() { if(cur>1) { cur--; show(cur); } }
+        const flashcards = [
+            { f: "AISLE", b: "A row of shelves in a store where you find products." },
+            { f: "PRODUCE", b: "The section with fresh fruits and vegetables." },
+            { f: "DAIRY", b: "Products made from milk, like cheese and yogurt." },
+            { f: "SELF-CHECKOUT", b: "A machine where you scan and pay for items yourself." },
+            { f: "CAN YOU HELP ME?", b: "A polite request for assistance." }
+        ];
+        let cardIdx = 0;
+        function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+        function updateCard() {
+            document.getElementById('flashcard').classList.remove('flipped');
+            setTimeout(() => {
+                document.getElementById('card-front-text').innerText = flashcards[cardIdx].f;
+                document.getElementById('card-back-text').innerText = flashcards[cardIdx].b;
+            }, 150);
+        }
+        function nextCard(e) { e.stopPropagation(); cardIdx = (cardIdx + 1) % flashcards.length; updateCard(); }
+        function prevCard(e) { e.stopPropagation(); cardIdx = (cardIdx - 1 + flashcards.length) % flashcards.length; updateCard(); }
+    </script>
+</body>
+</html>
